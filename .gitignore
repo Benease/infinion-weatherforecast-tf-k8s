@@ -1,12 +1,20 @@
-# SP credentials
+# Sensitive credentials
 creds.json
-# Terraform
-.terraform/
-*.tfstate
-*.tfstate.backup
-crash.log
 *.tfvars
+*.tfvars.json
+
+# Terraform working directories and local state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
 override.tf
 override.tf.json
-.terraform.lock.hcl.terraform/.terraform/
-.terraform/
+
+# Terraform lock file — KEEP this for provider version consistency
+!*.terraform.lock.hcl
+
+# Ignore VSCode settings and system files
+.vscode/
+.DS_Store
+Thumbs.db
