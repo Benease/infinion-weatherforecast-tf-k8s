@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infinion-weather-api
+spec:
+  replicas: 2  
+  selector:
+    matchLabels:
+      app: infinion-weather-api
+  template:
+    metadata:
+      labels:
+        app: infinion-weather-api
+    spec:
+      containers:
+      - name: api
+        image: uqaummoeregistry.azurecr.io/infinion-weather-api:latest  
+        ports:
+        - containerPort: 8080
+        resources:  
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        # livenessProbe:  
+        #   httpGet:
+        #     path: /  
+        #     port: 8080
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infinion-weather-api-service
+spec:
+  selector:
+    app: infinion-weather-api
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+  type: LoadBalancer  
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy  
+metadata:
+  name: api-network-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: infinion-weather-api
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector: {}  
+    ports:
+    - protocol: TCP
+      port: 8080
